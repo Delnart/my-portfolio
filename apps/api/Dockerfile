@@ -1,4 +1,3 @@
-# Контекст збірки — корінь репозиторію (див. docker-compose.yml)
 FROM node:22-alpine AS build
 WORKDIR /repo
 COPY package.json package-lock.json ./
@@ -16,5 +15,4 @@ COPY --from=build /repo/node_modules node_modules
 COPY --from=build /repo/apps/api apps/api
 WORKDIR /repo/apps/api
 EXPOSE 4000
-# Міграції + seed (ідемпотентний — пропускає, якщо дані вже є) + старт
 CMD ["sh", "-c", "npx prisma migrate deploy && npx tsx prisma/seed.ts && node dist/main.js"]
