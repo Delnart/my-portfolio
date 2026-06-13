@@ -35,7 +35,7 @@ export default function Experience({
           <h3 className="text-xl font-semibold tracking-[-0.01em] md:text-2xl">
             {loc(item.title, locale)}
           </h3>
-          <p className="mb-2 mt-0.5 font-mono text-[13px] text-muted">{item.organization}</p>
+          <p className="mb-2 mt-0.5 font-mono text-[13px] text-muted">{loc(item.organization, locale)}</p>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             {loc(item.description, locale)}
           </p>

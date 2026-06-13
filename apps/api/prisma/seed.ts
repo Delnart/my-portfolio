@@ -122,7 +122,7 @@ async function main() {
       {
         kind: 'work',
         title: { uk: 'Посада', en: 'Job title' },
-        organization: 'Назва організації',
+        organization: { uk: 'Назва організації', en: 'Organization name' },
         period: '2025 — зараз',
         description: {
           uk: 'Опис обовʼязків та досягнень. Відредагуйте в адмінці.',
@@ -133,7 +133,7 @@ async function main() {
       {
         kind: 'education',
         title: { uk: 'Навчальний заклад', en: 'School / University' },
-        organization: 'Місто',
+        organization: { uk: 'Місто', en: 'City' },
         period: '2025 — зараз',
         description: {
           uk: 'Що ви вивчаєте або вивчали. Відредагуйте в адмінці.',

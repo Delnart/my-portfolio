@@ -10,7 +10,7 @@ const emptyLoc: Localized = { uk: '', en: '' };
 const emptyItem: Omit<Experience, 'id'> = {
   kind: 'work',
   title: { ...emptyLoc },
-  organization: '',
+  organization: { ...emptyLoc },
   period: '',
   description: { ...emptyLoc },
   order: 0,
@@ -78,9 +78,7 @@ export default function ExperienceTab() {
         </div>
 
         <LocalizedField label="Посада / назва" value={editing.title} onChange={(v) => set({ title: v })} />
-        <Field label="Організація">
-          <Input value={editing.organization} onChange={(e) => set({ organization: e.target.value })} />
-        </Field>
+        <LocalizedField label="Організація" value={editing.organization} onChange={(v) => set({ organization: v })} />
         <LocalizedField label="Опис" multiline rows={4} value={editing.description} onChange={(v) => set({ description: v })} />
 
         <div className="flex items-center gap-3">
@@ -107,7 +105,7 @@ export default function ExperienceTab() {
               {item.title.uk}
             </p>
             <p className="truncate font-mono text-xs text-dim">
-              {item.organization} · {item.period}
+              {item.organization.uk} · {item.period}
             </p>
           </div>
           <Btn variant="ghost" onClick={() => setEditing({ ...item })}>

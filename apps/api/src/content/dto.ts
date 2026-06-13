@@ -93,7 +93,7 @@ export class UpdateProjectDto {
 export class CreateExperienceDto {
   @IsIn(['work', 'education']) kind!: string;
   @ValidateNested() @Type(() => LocalizedDto) title!: LocalizedDto;
-  @IsString() organization!: string;
+  @ValidateNested() @Type(() => LocalizedDto) organization!: LocalizedDto;
   @IsString() period!: string;
   @ValidateNested() @Type(() => LocalizedDto) description!: LocalizedDto;
   @IsOptional() @IsInt() order?: number;
@@ -102,7 +102,7 @@ export class CreateExperienceDto {
 export class UpdateExperienceDto {
   @IsOptional() @IsIn(['work', 'education']) kind?: string;
   @IsOptional() @ValidateNested() @Type(() => LocalizedDto) title?: LocalizedDto;
-  @IsOptional() @IsString() organization?: string;
+  @IsOptional() @ValidateNested() @Type(() => LocalizedDto) organization?: LocalizedDto;
   @IsOptional() @IsString() period?: string;
   @IsOptional() @ValidateNested() @Type(() => LocalizedDto) description?: LocalizedDto;
   @IsOptional() @IsInt() order?: number;

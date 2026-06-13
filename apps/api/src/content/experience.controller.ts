@@ -30,6 +30,7 @@ export class ExperienceController {
       data: {
         ...dto,
         title: dto.title as unknown as Prisma.InputJsonValue,
+        organization: dto.organization as unknown as Prisma.InputJsonValue,
         description: dto.description as unknown as Prisma.InputJsonValue,
         order: dto.order ?? 0,
       },

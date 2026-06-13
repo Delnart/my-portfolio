@@ -22,7 +22,7 @@ export default function Section({
     <section id={id} className="relative z-[1] scroll-mt-16 overflow-hidden py-28 md:py-32">
       <ParallaxItem
         speed={0.35}
-        className={`outline-text absolute -top-10 text-[clamp(180px,24vw,360px)] font-bold leading-none ${
+        className={`outline-text absolute -top-10 hidden text-[clamp(180px,24vw,360px)] font-bold leading-none sm:block ${
           numberSide === 'right' ? '-right-[3%]' : '-left-[4%]'
         }`}
       >

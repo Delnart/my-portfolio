@@ -54,7 +54,7 @@ export interface Experience {
   id: number;
   kind: 'work' | 'education';
   title: Localized;
-  organization: string;
+  organization: Localized;
   period: string;
   description: Localized;
   order: number;

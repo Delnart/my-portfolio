@@ -54,7 +54,7 @@ model Experience {
   id           Int    @id @default(autoincrement())
   kind         String
   title        Json
-  organization String
+  organization Json
   period       String
   description  Json
   order        Int    @default(0)
