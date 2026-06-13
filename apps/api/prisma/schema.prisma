@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SiteSettings {
+  id        Int      @id @default(1)
+  name      Json
+  nick      String   @default("")
+  role      Json?
+  tagline   Json
+  about     Json
+  badges    Json     @default("[]")
+  stats     Json     @default("[]")
+  location  Json?
+  email     String   @default("")
+  github    String   @default("")
+  linkedin  String   @default("")
+  telegram  String   @default("")
+  cvUrl     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model Skill {
+  id       Int    @id @default(autoincrement())
+  name     String
+  category String
+  order    Int    @default(0)
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       Json
+  summary     Json
+  description Json
+  year        String   @default("")
+  tech        String[]
+  githubUrl   String   @default("")
+  demoUrl     String   @default("")
+  coverImage  String   @default("")
+  images      String[] @default([])
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id           Int    @id @default(autoincrement())
+  kind         String
+  title        Json
+  organization String
+  period       String
+  description  Json
+  order        Int    @default(0)
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
